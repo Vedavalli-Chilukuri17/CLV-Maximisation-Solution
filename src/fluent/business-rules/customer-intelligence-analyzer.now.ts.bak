@@ -1,0 +1,15 @@
+import '@servicenow/sdk/global'
+import { BusinessRule } from '@servicenow/sdk/core'
+import { analyzeCustomerData } from '../../server/customer-intelligence-engine.js'
+
+export const CustomerIntelligenceAnalyzer = BusinessRule({
+  $id: Now.ID['customer-intelligence-analyzer'],
+  name: 'Customer Intelligence Analyzer',
+  table: 'csm_consumer',
+  when: 'async',
+  action: ['insert', 'update'],
+  script: analyzeCustomerData,
+  active: true,
+  order: 100,
+  condition: "current.active == 'true'"
+})

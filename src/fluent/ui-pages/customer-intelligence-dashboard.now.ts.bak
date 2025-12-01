@@ -1,0 +1,10 @@
+import '@servicenow/sdk/global'
+import { UiPage } from '@servicenow/sdk/core'
+import customerIntelligencePage from '../../client/customer-intelligence.html'
+
+export const customer_intelligence_dashboard = UiPage({
+  $id: Now.ID['customer-intelligence-dashboard'],
+  endpoint: 'x_hete_clv_maximis_customer_intelligence.do',
+  html: customerIntelligencePage,
+  direct: true
+})
